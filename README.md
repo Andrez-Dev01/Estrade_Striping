@@ -100,10 +100,22 @@ is developed on a separate branch.
 ### Branch Structure
 
 `master`
-→ Current production website
+→ Current production website (static HTML in repo root)
 
 `estrada-2.0-development`
 → Estrada 2.0 development
+
+### 2.0 app location
+
+The Next.js rebuild lives in [`next-app/`](next-app/):
+
+```bash
+cd next-app
+npm install
+npm run dev
+```
+
+Relume project: **Estrada Striping — Website Redesign** (Publish MCP connected).
 
 Production deployment will not be changed until the new application has
 been tested, reviewed, and approved for launch.
