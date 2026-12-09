@@ -1,0 +1,23 @@
+# Staging-only Blueprint for Estrada 2.0 (Next.js in next-app/).
+# Creates a SEPARATE Web Service — never attach this to the live master static site.
+#
+# Manual alternative (same settings): see docs/STAGING.md
+
+services:
+  - type: web
+    name: estrada-striping-2-staging
+    runtime: node
+    plan: starter
+    rootDir: next-app
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

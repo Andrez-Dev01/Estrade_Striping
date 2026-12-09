@@ -5,7 +5,7 @@ import { BUSINESS, NAV_LINKS } from "@/lib/content";
 export function Footer() {
   return (
     <footer className="border-t border-black/10 bg-white">
-      <div className="site-container flex flex-col gap-8 py-10 sm:flex-row sm:items-start sm:justify-between">
+      <div className="site-container flex flex-col gap-8 py-12 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-center gap-3">
           <Image
             src="/media/Logo.png"
@@ -15,11 +15,11 @@ export function Footer() {
             className="h-14 w-14 rounded-md object-cover"
           />
           <div>
-            <p className="font-display text-lg font-bold text-brand-ink">
+            <p className="font-display text-lg font-bold tracking-tight text-brand-ink">
               {BUSINESS.name}
             </p>
-            <p className="text-sm text-brand-ink/60">
-              © {new Date().getFullYear()} Estrada Striping
+            <p className="mt-0.5 text-sm text-brand-ink/60">
+              © {new Date().getFullYear()} Estrada Striping · Central Valley, CA
             </p>
           </div>
         </div>
@@ -30,6 +30,12 @@ export function Footer() {
               {link.label}
             </a>
           ))}
+          <a
+            href={`tel:${BUSINESS.phoneTel}`}
+            className="hover:text-brand-blue"
+          >
+            Call
+          </a>
           <Link href="/admin-demo" className="hover:text-brand-blue">
             Admin Demo
           </Link>

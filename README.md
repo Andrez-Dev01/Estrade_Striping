@@ -67,30 +67,24 @@ The project will focus on:
 
 ### In Progress
 
-- [ ] Client requirements discovery
-- [ ] Current system audit
-- [ ] JavaScript fundamentals
-- [ ] React
-- [ ] TypeScript
-- [ ] Next.js
-- [ ] Application architecture
-- [ ] Database design
+- [x] Next.js 15 Relume-aligned marketing app in `next-app/`
+- [x] Quote API with validation, honeypot, rate limit, Supabase migration
+- [x] Staging docs / Render Blueprint (separate from live `master` site)
+- [ ] Client requirements discovery (ongoing)
+- [ ] Staging deploy + Supabase credentials
+- [ ] Consultation scheduling
+- [ ] Real admin / auth (beyond `/admin-demo`)
+- [ ] Production cutover plan
 
 ### Planned
 
-- [ ] Customer workflows
-- [ ] Quote/contact system
-- [ ] Consultation scheduling
-- [ ] Business/admin functionality
-- [ ] PostgreSQL/Supabase
-- [ ] API layer
+- [ ] Business/admin functionality (live leads)
 - [ ] Authentication
-- [ ] SEO implementation
-- [ ] Accessibility
-- [ ] Testing
-- [ ] CI/CD
+- [ ] SEO verification on staging
+- [ ] Accessibility / performance pass
+- [ ] Testing & CI
 - [ ] Monitoring
-- [ ] Production migration
+- [ ] Production migration (only after approval)
 
 ## Development Strategy
 
@@ -116,6 +110,8 @@ npm run dev
 ```
 
 Relume project: **Estrada Striping — Website Redesign** (Publish MCP connected).
+
+Staging: see [`docs/STAGING.md`](docs/STAGING.md). Render Blueprint: [`render.yaml`](render.yaml).
 
 Production deployment will not be changed until the new application has
 been tested, reviewed, and approved for launch.

@@ -26,6 +26,13 @@ export default {
       maxWidth: {
         site: "80rem",
       },
+      spacing: {
+        18: "4.5rem",
+        22: "5.5rem",
+      },
+      boxShadow: {
+        soft: "0 12px 40px rgba(6, 7, 10, 0.08)",
+      },
     },
   },
   plugins: [],

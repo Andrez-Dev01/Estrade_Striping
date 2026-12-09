@@ -1,19 +1,18 @@
 import Image from "next/image";
+import { SectionHeading } from "@/components/SectionHeading";
 import { GALLERY } from "@/lib/content";
 
 export function Gallery() {
   return (
     <section id="gallery" className="section-pad bg-white">
       <div className="site-container">
-        <div className="max-w-2xl">
-          <p className="eyebrow">{GALLERY.eyebrow}</p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl">
-            {GALLERY.heading}
-          </h2>
-          <p className="mt-4 text-brand-ink/70">{GALLERY.paragraph}</p>
-        </div>
+        <SectionHeading
+          eyebrow={GALLERY.eyebrow}
+          heading={GALLERY.heading}
+          paragraph={GALLERY.paragraph}
+        />
 
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           {GALLERY.images.map((image) => (
             <div
               key={image.src}
