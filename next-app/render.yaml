@@ -1,0 +1,24 @@
+# When creating the staging service with Root Directory = next-app,
+# these settings match docs/STAGING.md and the repo-root render.yaml.
+#
+# Prefer the repo-root Blueprint (../render.yaml) so rootDir can be next-app.
+# Do NOT point the production master static service at this app.
+
+services:
+  - type: web
+    name: estrada-striping-2-staging
+    runtime: node
+    plan: starter
+    rootDir: .
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

@@ -1,5 +1,15 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { CONTACT } from "@/lib/content";
+import {
+  QUOTE_LIMITS,
+  checkRateLimit,
+  clampField,
+  getClientIp,
+  isValidEmail,
+  isValidPhone,
+  pruneRateLimitBuckets,
+} from "@/lib/quotes";
 
 type QuotePayload = {
   name?: string;
@@ -7,15 +17,28 @@ type QuotePayload = {
   email?: string;
   service?: string;
   notes?: string;
+  /** Honeypot — real users leave this empty. */
+  company?: string;
 };
 
-function isValidEmail(email: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
+const ALLOWED_SERVICES = new Set<string>(CONTACT.services);
 
 export async function POST(request: Request) {
-  let body: QuotePayload;
+  pruneRateLimitBuckets();
 
+  const ip = getClientIp(request);
+  const rate = checkRateLimit(`quotes:${ip}`);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please try again shortly." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSec) },
+      }
+    );
+  }
+
+  let body: QuotePayload;
   try {
     body = (await request.json()) as QuotePayload;
   } catch {
@@ -25,11 +48,20 @@ export async function POST(request: Request) {
     );
   }
 
-  const name = String(body.name || "").trim();
-  const phone = String(body.phone || "").trim();
-  const email = String(body.email || "").trim();
-  const service = String(body.service || "").trim();
-  const notes = String(body.notes || "").trim();
+  const honeypot = clampField(
+    String(body.company || ""),
+    QUOTE_LIMITS.honeypot
+  );
+  // Silent success for bots — do not reveal the trap.
+  if (honeypot) {
+    return NextResponse.json({ ok: true, stored: "ignored" });
+  }
+
+  const name = clampField(String(body.name || ""), QUOTE_LIMITS.name);
+  const phone = clampField(String(body.phone || ""), QUOTE_LIMITS.phone);
+  const email = clampField(String(body.email || ""), QUOTE_LIMITS.email);
+  const service = clampField(String(body.service || ""), QUOTE_LIMITS.service);
+  const notes = clampField(String(body.notes || ""), QUOTE_LIMITS.notes);
 
   if (!name || !phone || !email || !service) {
     return NextResponse.json(
@@ -41,6 +73,23 @@ export async function POST(request: Request) {
   if (!isValidEmail(email)) {
     return NextResponse.json(
       { ok: false, error: "Enter a valid email address" },
+      { status: 400 }
+    );
+  }
+
+  if (!isValidPhone(phone)) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "Enter a valid phone number (at least 10 digits)",
+      },
+      { status: 400 }
+    );
+  }
+
+  if (!ALLOWED_SERVICES.has(service)) {
+    return NextResponse.json(
+      { ok: false, error: "Select a valid service" },
       { status: 400 }
     );
   }
